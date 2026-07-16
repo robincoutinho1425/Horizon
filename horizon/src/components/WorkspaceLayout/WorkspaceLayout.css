@@ -1,0 +1,24 @@
+/* WorkspaceLayout.css */
+.workspace-grid {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100vh;
+}
+
+.workspace-grid__content {
+  padding: 24px;
+  overflow-x: hidden; /* prevents content from breaking the fluid column */
+  min-width: 0;       /* critical: without this, grid children can overflow their track */
+}
+
+@media (max-width: 768px) {
+  .workspace-grid {
+    grid-template-columns: 72px 1fr; /* matches Sidebar's collapsed rail */
+  }
+}
+
+@media (max-width: 480px) {
+  .workspace-grid {
+    grid-template-columns: 1fr; /* sidebar hidden, content takes full width */
+  }
+}
